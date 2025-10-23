@@ -6,13 +6,20 @@ import googleAuthService from '../services/googleAuth';
 
 function Home() {
   const navigate = useNavigate(); 
-  const user = JSON.parse(localStorage.getItem('user') || null);
-
+  const [user, setUser] = useState(null);
 
   //crear estados para manejar el CRUD de tareas
   const [tasks, setTasks] = useState([]);
   const [editingTask, setEditingTask] = useState(null);
   const [showTaskForm, setShowTaskForm] = useState(false);
+
+  // Cargar usuario desde localStorage
+  useEffect(() => {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      setUser(JSON.parse(userData));
+    }
+  }, []);
 
   //cargar las tareas que existen en localstorage cuando se monta el componente
   useEffect( () => {
@@ -63,7 +70,6 @@ const handleCancelEdit = () => {
 }
 
   const handleLogout = async () => {
-
       //SI EL USUARIO SE LOGUEÓ CON GOOGLE, TENGO QUE CERRAR SU SESIÓN DE GOOGLE
       if(user && user.provider === 'google'){
         await googleAuthService.logout();

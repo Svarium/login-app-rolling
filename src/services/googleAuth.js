@@ -15,7 +15,8 @@ class GoogleAuthService {
                 username: user.displayName || user.email.split('@')[0],
                 name: user.displayName,
                 photoURL: user.photoURL,
-                provider: 'google'
+                provider: 'google',
+                role: user.email === 'ezequiel.munoz.dev.js@gmail.com' ? 'admin' : 'user'            
                };
 
                //guardarlo en localstorage igual que hicimos en el form original

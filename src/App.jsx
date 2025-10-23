@@ -4,25 +4,23 @@ import 'react-toastify/dist/ReactToastify.css';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Home from './pages/Home';
+import { Dashboard } from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
+import ProtectedAdminRoute from './components/ProtectedAdminRoute';
 
 
 function App() {
-
-  const isAuthenticated = Boolean(localStorage.getItem('user'));
-
-  
   return (
     <Router>
     <div className="App">
       <Routes>
         <Route 
           path="/login" 
-          element={isAuthenticated ? <Navigate to="/home" replace /> : <Login />} 
+          element={<Login />} 
         />
         <Route 
           path="/register" 
-          element={isAuthenticated ? <Navigate to="/home" replace /> : <Register />} 
+          element={<Register />} 
         />
         <Route 
           path="/home" 
@@ -30,6 +28,14 @@ function App() {
             <ProtectedRoute>
               <Home />
             </ProtectedRoute>
+          } 
+        />
+         <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedAdminRoute>
+              <Dashboard />
+            </ProtectedAdminRoute>
           } 
         />
         <Route path="/" element={<Navigate to="/login" replace />} />

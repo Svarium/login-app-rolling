@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { taskSchema } from '../utils/validationSchema';
@@ -24,7 +24,7 @@ const TaskForm = ({ onTaskSubmit, editingTask, onCancelEdit }) => {
   });
 
   // Si hay una tarea para editar, llenar el formulario
-  useState(() => {
+  useEffect(() => {
     if (editingTask) {
       setValue('title', editingTask.title);
       setValue('description', editingTask.description);
